@@ -1,0 +1,59 @@
+/* ═══════════════════════════════════════════
+   SKILLS & SOFTWARE STACK SECTION
+   ═══════════════════════════════════════════ */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.6rem;
+  margin-bottom: 3.5rem;
+}
+.skills__category {
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  transition: all var(--transition);
+}
+.skills__category:hover {
+  border-color: var(--clr-accent-pop);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 36px rgba(79, 70, 229, 0.1);
+}
+.skills__category--ai {
+  border-color: rgba(79, 70, 229, 0.35);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.06), rgba(255, 255, 255, 0.78));
+}
+
+.skills__icon { width: 42px; height: 42px; margin-bottom: 1.25rem; }
+.skills__icon svg { width: 100%; height: 100%; stroke: var(--clr-accent-pop); transition: transform 0.35s var(--ease-out-expo); }
+.skills__category:hover .skills__icon svg { transform: scale(1.12) rotate(-4deg); }
+
+.skills__category h3 { font-family: var(--ff-heading); font-size: 1.15rem; margin-bottom: 0.5rem; }
+.skills__category p { font-size: 0.9rem; color: var(--clr-text-muted); }
+
+.skills__tools { padding-top: 2rem; border-top: 1px solid var(--clr-border); }
+.skills__tools-title { font-family: var(--ff-heading); font-size: 1.25rem; margin-bottom: 1.35rem; }
+.skills__tools-grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; }
+
+.skills__tool {
+  padding: 0.65rem 1.45rem;
+  border: 1px solid var(--clr-border);
+  border-radius: 50px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.78);
+  transition: all var(--transition);
+}
+.skills__tool:hover {
+  border-color: var(--clr-accent-pop);
+  background: var(--clr-accent-pop);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.skills__tool--ai {
+  border-color: rgba(79, 70, 229, 0.5);
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--clr-accent-deep);
+  font-weight: 600;
+}

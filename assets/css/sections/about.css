@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════ */
+.about__container {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about__card {
+  background: var(--clr-dark);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+}
+.about__avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--clr-accent-soft);
+  margin-bottom: 1.75rem;
+}
+.about__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.about__card-meta h3 { font-family: var(--ff-heading); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+.about__card-meta > p { color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; margin-bottom: 1.75rem; }
+
+.about__details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1.5rem;
+}
+.about__details-list li { display: flex; flex-direction: column; font-size: 0.85rem; }
+.about__details-list span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.about__text p { color: var(--clr-text-muted); margin-bottom: 1rem; font-size: 1.02rem; }
+.about__text strong { color: var(--clr-text); }
+
+.about__stats {
+  display: flex;
+  gap: 2.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+.about__stat-number,
+.about__stat span:nth-child(2) {
+  font-family: var(--ff-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--clr-accent-pop);
+}
+.about__stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .about__container { grid-template-columns: 1fr; gap: 2.5rem; }
+}
