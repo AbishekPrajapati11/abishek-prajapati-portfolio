@@ -28,7 +28,7 @@
 .about__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .about__card-meta h3 { font-family: var(--ff-heading); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
-.about__card-meta > p { color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; margin-bottom: 1.75rem; }
+.about__card-meta > p { color: rgba(255, 255, 255, 0.65); font-size: 1rem; margin-bottom: 1.75rem; }
 
 .about__details-list {
   display: flex;
@@ -37,11 +37,9 @@
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 1.5rem;
 }
-.about__details-list li { display: flex; flex-direction: column; font-size: 0.85rem; }
+.about__details-list li { display: flex; flex-direction: column; font-size: 1rem; }
 .about__details-list span {
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -65,7 +63,7 @@
 }
 .about__stat-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 1rem;
   color: var(--clr-text-muted);
   margin-top: 0.2rem;
   font-weight: 500;

@@ -14,7 +14,7 @@
   transition: opacity 0.35s ease;
 }
 .modal.is-open { opacity: 1; pointer-events: auto; }
-.modal__backdrop { position: absolute; inset: 0; background: rgba(15, 16, 22, 0.72); backdrop-filter: blur(8px); }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(15, 16, 22, 0.72); }
 .modal__dialog {
   position: relative;
   background: #ffffff;
@@ -41,7 +41,7 @@
   transition: all 0.25s ease;
 }
 .modal__close:hover { background: var(--clr-accent-pop); color: #fff; border-color: var(--clr-accent-pop); }
-.modal__cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clr-accent-pop); margin-bottom: 0.5rem; }
+.modal__cat { font-size: 1rem; font-weight: 700; color: var(--clr-accent-pop); margin-bottom: 0.5rem; }
 .modal__title { font-family: var(--ff-heading); font-size: 1.75rem; margin-bottom: 1rem; }
 .modal__desc { color: var(--clr-text-muted); margin-bottom: 1.5rem; }
 .modal__meta {
@@ -53,8 +53,8 @@
   border-bottom: 1px solid var(--clr-border);
   margin-bottom: 1.5rem;
 }
-.modal__meta span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-text-muted); }
-.modal__meta strong { font-size: 0.9rem; }
+.modal__meta span { display: block; font-size: 0.7rem; color: var(--clr-text-muted); }
+.modal__meta strong { font-size: 1rem; }
 
 /* Floating WhatsApp Button */
 .whatsapp-float {
@@ -84,7 +84,7 @@
 /* Footer */
 .footer { padding: 2rem 0; border-top: 1px solid var(--clr-border); }
 .footer__container { display: flex; align-items: center; justify-content: space-between; }
-.footer p { font-size: 0.85rem; color: var(--clr-text-muted); }
+.footer p { font-size: 1rem; color: var(--clr-text-muted); }
 .footer__back-to-top {
   width: 42px;
   height: 42px;

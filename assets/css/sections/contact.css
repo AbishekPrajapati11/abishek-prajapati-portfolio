@@ -16,10 +16,8 @@
 .contact__info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
 .contact__info-item svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: var(--clr-accent-pop); }
 .contact__info-label {
-  font-size: 0.72rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--clr-text-muted);
   margin-bottom: 0.15rem;
 }
@@ -31,7 +29,7 @@
   height: 46px;
   border-radius: 50%;
   border: 1px solid var(--clr-border);
-  background: rgba(255, 255, 255, 0.7);
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,9 +55,9 @@
   width: 100%;
   padding: 1rem 1.25rem;
   font-family: var(--ff-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--clr-text);
-  background: rgba(255, 255, 255, 0.8);
+  background: #fff;
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-sm);
   outline: none;
@@ -73,7 +71,7 @@
   position: absolute;
   top: 1rem;
   left: 1.25rem;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--clr-text-muted);
   pointer-events: none;
   transition: all 0.2s ease;
@@ -88,10 +86,8 @@
   left: 1rem;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--clr-accent-pop);
-  background: #f2f2f6;
+  background: #f4f4f3;
 }
 
 @media (max-width: 768px) {

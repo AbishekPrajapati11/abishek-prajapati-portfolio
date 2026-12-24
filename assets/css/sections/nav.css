@@ -11,9 +11,7 @@
   transition: all var(--transition);
 }
 .nav.scrolled {
-  background: rgba(242, 242, 246, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(244, 244, 243, 0.85);
   padding: 0.85rem 0;
   box-shadow: 0 1px 24px rgba(0, 0, 0, 0.06);
 }
@@ -34,7 +32,7 @@
 .nav__logo span { color: var(--clr-accent-pop); }
 
 .nav__links { display: flex; align-items: center; gap: 2.25rem; }
-.nav__links a { font-size: 0.86rem; font-weight: 500; letter-spacing: 0.02em; position: relative; }
+.nav__links a { font-size: 1rem; font-weight: 500; position: relative; }
 .nav__links a::after {
   content: '';
   position: absolute;
@@ -78,7 +76,7 @@
     width: 72%;
     max-width: 300px;
     height: 100vh;
-    background: #f2f2f6;
+    background: #f4f4f3;
     flex-direction: column;
     justify-content: center;
     gap: 2rem;

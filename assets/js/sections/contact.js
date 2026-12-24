@@ -1,31 +1,25 @@
-/* ═══════════════════════════════════════════
-   CONTACT MODULE — WhatsApp Redirect
-   ═══════════════════════════════════════════ */
+// The form opens WhatsApp with the visitor's message filled in.
 export function initContact() {
   const form = document.getElementById('contactForm');
+  const note = document.getElementById('contactNote');
   if (!form) return;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const name    = (document.getElementById('name')?.value || '').trim();
-    const email   = (document.getElementById('email')?.value || '').trim();
-    const subject = (document.getElementById('subject')?.value || '').trim();
-    const message = (document.getElementById('message')?.value || '').trim();
-
+    const name = form.elements.name.value.trim();
+    const message = form.elements.message.value.trim();
+    const email = form.elements.email.value.trim();
+    const subject = form.elements.subject.value.trim();
+    if (!name || !message) {
+      note.textContent = 'Fill in your name and message first.';
+      return;
+    }
     const text = [
-      name || email
-        ? `Hi Abishek, I'm ${name || 'a visitor'}${email ? ` (${email})` : ''}.`
-        : 'Hi Abishek, I saw your portfolio and would like to discuss a project!',
-      subject ? `Subject: ${subject}` : '',
-      message ? `Message: ${message}` : ''
+      `Hi Abishek, I'm ${name}${email ? ` (${email})` : ''}.`,
+      subject && `Subject: ${subject}`,
+      message,
     ].filter(Boolean).join('\n');
-
-    const waUrl = `https://wa.me/9779820230198?text=${encodeURIComponent(text)}`;
-    btn.textContent = 'Redirecting to WhatsApp...';
-    btn.style.background = '#25d366';
-    btn.style.borderColor = '#25d366';
-    form.reset();
-    window.location.href = waUrl;
+    window.open(`https://wa.me/9779820230198?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    note.textContent = 'WhatsApp opened in a new tab. Press send there to reach me.';
   });
 }

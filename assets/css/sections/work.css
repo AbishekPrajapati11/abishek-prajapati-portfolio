@@ -17,7 +17,7 @@
 .work__filter {
   padding: 0.55rem 1.3rem;
   font-family: var(--ff-body);
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 500;
   background: transparent;
   border: 1px solid var(--clr-border);
@@ -41,15 +41,14 @@
 .work__card {
   border-radius: var(--radius);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(8px);
+  background: #fff;
   border: 1px solid var(--clr-border);
   transform-style: preserve-3d;
   transition: transform 0.35s var(--ease-out-expo), box-shadow var(--transition), border-color var(--transition);
 }
 .work__card:hover {
   border-color: var(--clr-accent-pop);
-  box-shadow: 0 24px 55px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 24px 55px rgba(94, 11, 18, 0.12);
 }
 .work__card.hidden { display: none; }
 
@@ -96,11 +95,9 @@
   margin-bottom: 0.2rem;
 }
 .work__card-info p {
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--clr-accent-pop);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .work__behance-cta {
