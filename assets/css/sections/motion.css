@@ -218,3 +218,8 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   .nav__tools:hover { color: #fff; background: var(--clr-accent-deep); }
   .nav__tools-item { display: none; }
 }
+
+/* The page text is in the HTML now. Keep the hero covered until its intro can start,
+   but show it after 3 seconds even if the scripts never load. */
+body:not(.is-loaded) :is(.reveal-line, #heroName, #heroStage) { opacity: 0; animation: show-anyway 0.3s 3s forwards; }
+@keyframes show-anyway { to { opacity: 1; transform: none; } }

@@ -27,7 +27,7 @@
 }
 .about__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.about__card-meta h3 { font-family: var(--ff-heading); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+.about__card-meta .about__name { font-family: var(--ff-heading); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
 .about__card-meta > p { color: rgba(255, 255, 255, 0.65); font-size: 1rem; margin-bottom: 1.75rem; }
 
 .about__details-list {
@@ -72,3 +72,4 @@
 @media (max-width: 768px) {
   .about__container { grid-template-columns: 1fr; gap: 2.5rem; }
 }
+.about__card-meta .about__name { font-weight: 700; color: #fff; }

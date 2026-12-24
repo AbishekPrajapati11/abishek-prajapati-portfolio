@@ -3,16 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nepali typing and Preeti, Kantipur to Unicode converter | Abishek Prajapati</title>
-  <meta name="description" content="Type Nepali with English letters, and convert Preeti, Kantipur, Sagarmatha, PCS Nepali and other old fonts to and from Unicode. Free, and your text stays in your browser." />
+  <title>Preeti to Unicode converter and Nepali typing | Free</title>
+  <meta name="description" content="Convert Preeti to Unicode and Unicode to Preeti, or type Nepali with English letters. Also Kantipur, Sagarmatha, PCS Nepali and Himali. Free, no sign-up." />
+  <meta name="author" content="Abishek Prajapati" />
+  <meta name="theme-color" content="#5e0b12" />
+  <!-- address:start (filled in by scripts/set-address.mjs) -->
+  <link rel="canonical" href="https://abishekprajapati.com.np/tools/nepali-typing/" />
+  <meta property="og:url" content="https://abishekprajapati.com.np/tools/nepali-typing/" />
+  <meta property="og:image" content="https://abishekprajapati.com.np/assets/share-tools.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nepali typing and Preeti to Unicode converter" />
+  <!-- address:end -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Abishek Prajapati" />
+  <meta property="og:title" content="Preeti to Unicode converter and Nepali typing | Free" />
+  <meta property="og:description" content="Convert Preeti to Unicode and Unicode to Preeti, or type Nepali with English letters. Also Kantipur, Sagarmatha, PCS Nepali and Himali. Free, no sign-up." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
   <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
-  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=4" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=6" />
   <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/cursor.css?v=5" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nepali typing and Preeti converter",
+  "description": "Convert Preeti to Unicode and Unicode to Preeti, or type Nepali with English letters. Also Kantipur, Sagarmatha, PCS Nepali and Himali. Free, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Needs JavaScript",
+  "inLanguage": [
+    "en",
+    "ne"
+  ],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "NPR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Abishek Prajapati",
+    "url": "https://abishekprajapati.com.np/"
+  },
+  "url": "https://abishekprajapati.com.np/tools/nepali-typing/"
+}
+  </script>
 </head>
 <body>
   <header class="top container">
@@ -21,8 +64,8 @@
   </header>
 
   <main class="container">
-    <h1>Nepali typing</h1>
-    <p class="intro">Type Nepali with English letters, or switch text between Unicode and old fonts like Preeti. Your text stays in your browser.</p>
+    <h1>Nepali typing and Preeti converter</h1>
+    <p class="intro">Convert Preeti to Unicode, Unicode to Preeti, or type Nepali with English letters. Free, and your text stays in your browser.</p>
 
     <div class="tabs" role="tablist" aria-label="Choose a tool">
       <button type="button" role="tab" id="tab-type" aria-controls="panel">Type in Nepali</button>
@@ -88,6 +131,18 @@
         <li>Read the result once before you publish it. In most old fonts a colon and विसर्ग (ः) are the same key.</li>
       </ul>
     </section>
+
+    <section class="help">
+      <h2>Common questions</h2>
+      <h3>What is the difference between Preeti and Unicode?</h3>
+      <p>Preeti is an old font that draws Nepali shapes on English keys. Without the font, नमस्ते shows up as gd:t]. Unicode (नेपाली युनिकोड) stores real Nepali letters, so it works on phones, websites and Facebook without a special font.</p>
+      <h3>How do I convert Preeti to Unicode?</h3>
+      <p>Open the Preeti to Unicode tab, choose the font your text was typed in, and paste the text. The Unicode shows up beside it, ready to copy.</p>
+      <h3>Which fonts can I convert?</h3>
+      <p>Preeti, Kantipur, Sagarmatha, Himalb, Aakriti, PCS Nepali and Fontasy Himali, in both directions.</p>
+      <h3>Is my text sent anywhere?</h3>
+      <p>No. The converting happens inside your browser.</p>
+    </section>
   </main>
 
   <footer class="container bottom">
@@ -97,5 +152,6 @@
   </footer>
 
   <script type="module" src="/tools/nepali-typing/app.js?v=8"></script>
+  <script type="module" src="/assets/js/cursor.js?v=5"></script>
 </body>
 </html>

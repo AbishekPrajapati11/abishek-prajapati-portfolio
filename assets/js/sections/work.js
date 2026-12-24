@@ -61,7 +61,7 @@ function card(p) {
   const img = new Image(808, 632);
   img.loading = 'lazy';
   img.src = p.image;
-  img.alt = '';
+  img.alt = p.title.replace(/\s*\|\s*/g, ', ');
   const over = make('div', 'work__card-overlay');
   over.append(make('span', 'btn btn--small', 'View project'));
   frame.append(img, over);

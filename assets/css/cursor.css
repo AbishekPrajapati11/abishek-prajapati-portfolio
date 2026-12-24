@@ -1,0 +1,16 @@
+.cursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; }
+.has-cursor .cursor { opacity: 1; }
+/* The tip of the arrow is the point that clicks, so everything turns and grows from there. */
+.cursor > div { position: absolute; left: -2px; top: -2px; transform-origin: 2px 2px; transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.cursor svg { display: block; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)); }
+.cursor path { fill: #1c1517; stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: fill 0.2s; }
+.cursor.is-link > div { scale: 1.45; }
+.cursor.is-link path { fill: #f08a2c; }
+.cursor.is-down > div { scale: 0.85; }
+.cursor.is-link.is-down > div { scale: 1.15; }
+.cursor.is-down path { fill: #dc143c; }
+.cursor.is-typing { visibility: hidden; }
+
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor :is(input:not([type="checkbox"]), textarea) { cursor: text !important; }
+.has-cursor select { cursor: pointer !important; }
