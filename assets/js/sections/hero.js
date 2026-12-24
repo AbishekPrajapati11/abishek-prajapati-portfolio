@@ -1,5 +1,5 @@
 // Hero: steam over the tea poster, cards you can throw around, rotating role, scrolling strip.
-import { still, whileVisible, follow, clamp } from '../motion.js?v=41';
+import { still, whileVisible, follow, clamp } from '../motion.js?v=44';
 
 const FRAG = `
 precision mediump float;

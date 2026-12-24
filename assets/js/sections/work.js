@@ -1,7 +1,7 @@
 // Shows the projects from Behance (via /api/projects).
 // If Behance can't be reached, the saved copy in assets/data/projects.json is used.
 
-import { still, whileVisible, onceSeen, follow } from '../motion.js?v=41';
+import { still, whileVisible, onceSeen, follow } from '../motion.js?v=44';
 
 // A project joins a filter when its Behance title contains one of these words.
 const FILTERS = [

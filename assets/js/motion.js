@@ -1,8 +1,10 @@
 // Shared motion helpers: one animation loop for the whole page.
 
+import { store } from './consent.js?v=1';
+
 // Motion is off when the system asks for less of it, or when the visitor turned it off in the footer.
 const systemOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saved = localStorage.getItem('motion');
+const saved = store.get('motion');
 export const still = saved ? saved === 'off' : systemOff;
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

@@ -1,0 +1,69 @@
+/* The old fonts are not included. These only find a copy already on the visitor's computer. */
+@font-face { font-family: 'Old Preeti'; src: local('Preeti'); }
+@font-face { font-family: 'Old Kantipur'; src: local('Kantipur Regular'), local('Kantipur'); }
+@font-face { font-family: 'Old Sagarmatha'; src: local('Sagarmatha Regular'), local('Sagarmatha'); }
+@font-face { font-family: 'Old Himalb'; src: local('Himalb Regular'), local('Himalb'); }
+@font-face { font-family: 'Old Aakriti'; src: local('Aakriti'); }
+@font-face { font-family: 'Old PCS Nepali'; src: local('PCS NEPALI Normal'), local('PCS NEPALI'); }
+@font-face { font-family: 'Old Fontasy Himali'; src: local('Fontasy Himali'); }
+[hidden] { display: none !important; }
+body { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--clr-accent-pop); outline-offset: 3px; }
+button, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.top__logo { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; }
+.top__logo span { color: var(--clr-accent-pop); }
+.top__back { font-weight: 500; text-decoration: underline; text-underline-offset: 0.3em; }
+.top__back:hover { color: var(--clr-accent-pop); }
+
+h1 { margin-top: clamp(1.5rem, 4vw, 3rem); font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -0.03em; }
+.intro { max-width: 36rem; margin-top: 1rem; font-size: 1.2rem; line-height: 1.5; color: var(--clr-text-muted); }
+
+.tabs { position: relative; display: flex; gap: clamp(1rem, 3vw, 2.25rem); margin-top: 2.5rem; border-bottom: 1px solid var(--clr-border); }
+.tabs button { padding: 0.7rem 0 0.6rem; font-size: 1.2rem; font-weight: 600; color: var(--clr-text-muted); background: none; border: 0; }
+.tabs button:hover, .tabs button[aria-selected="true"] { color: var(--clr-text); }
+.tabs::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100px; height: 4px; background: var(--clr-accent-pop); transform-origin: left; transform: translateX(var(--x, 0px)) scaleX(var(--w, 0)); transition: transform 0.45s var(--ease-out-expo); }
+
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+.box { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius); }
+.box:focus-within { border-color: var(--clr-accent-pop); }
+.box__bar { display: flex; gap: 1.1rem; align-items: baseline; padding: 0.9rem 1.25rem 0; }
+.box__bar label { margin-right: auto; font-weight: 700; }
+.text-btn { padding: 0.35rem 0; font-size: 1rem; color: var(--clr-accent-pop); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.25em; }
+textarea { width: 100%; flex: 1; padding: 0.6rem 1.25rem 1.25rem; font-size: 1.45rem; line-height: 1.6; background: none; border: 0; outline: 0; resize: vertical; }
+textarea::placeholder { color: #8b8183; }
+textarea.is-font { font-family: var(--old-font); font-size: 1.95rem; line-height: 1.35; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.25rem; }
+.copy { min-width: 9.5rem; padding: 1.05rem 2rem 0.85rem; font-size: 1.1rem; font-weight: 600; line-height: 1.2; color: #fff; background: var(--clr-accent-pop); border: 0; border-radius: 50px; }
+.copy:hover { background: var(--clr-accent-deep); }
+.check { display: flex; gap: 0.55rem; align-items: center; cursor: pointer; }
+.check input { width: 1.15rem; height: 1.15rem; accent-color: var(--clr-accent-pop); }
+.note { flex-basis: 100%; min-height: 1.6em; color: var(--clr-text-muted); }
+
+.help { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.help h2 { font-size: 1.9rem; font-weight: 700; font-stretch: 108%; line-height: 1.1; margin-bottom: 0.75rem; }
+.help > p { max-width: 40rem; }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: 0.5rem; margin: 1.5rem 0; }
+.keys button { padding: 0.6rem 0.5rem 0.4rem; text-align: center; line-height: 1.25; background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius-sm); }
+.keys button:hover { border-color: var(--clr-accent-pop); }
+.keys b { display: block; font-size: 1.55rem; font-weight: 600; }
+.keys span { color: var(--clr-accent-pop); }
+.tips { display: grid; gap: 0.5rem; max-width: 44rem; padding-left: 1.2rem; list-style: disc; }
+
+.bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.5rem; padding-bottom: 2rem; color: var(--clr-text-muted); border-top: 1px solid var(--clr-border); }
+.bottom a { color: var(--clr-text); text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (max-width: 768px) {
+  .panel { grid-template-columns: 1fr; }
+  .tabs { gap: 1rem; justify-content: space-between; }
+  .tabs button { font-size: 1.02rem; line-height: 1.2; text-align: left; }
+  textarea { min-height: 11rem; font-size: 1.3rem; }
+  .box__bar { flex-wrap: wrap; gap: 0 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+textarea.is-font::placeholder { font-family: 'Anek Devanagari', sans-serif; font-size: 1.45rem; }
+.pick { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; font-weight: 600; }
+.pick select { padding: 0.6rem 0.9rem 0.45rem; font: 600 1.05rem/1.3 'Anek Devanagari', sans-serif; color: var(--clr-text); background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius-sm); }

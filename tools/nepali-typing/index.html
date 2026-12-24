@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepali typing and Preeti, Kantipur to Unicode converter | Abishek Prajapati</title>
+  <meta name="description" content="Type Nepali with English letters, and convert Preeti, Kantipur, Sagarmatha, PCS Nepali and other old fonts to and from Unicode. Free, and your text stays in your browser." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
+  <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=4" />
+  <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
+</head>
+<body>
+  <header class="top container">
+    <a href="/" class="top__logo">Abishek<span>.</span></a>
+    <a href="/tools/" class="top__back">All tools</a>
+  </header>
+
+  <main class="container">
+    <h1>Nepali typing</h1>
+    <p class="intro">Type Nepali with English letters, or switch text between Unicode and old fonts like Preeti. Your text stays in your browser.</p>
+
+    <div class="tabs" role="tablist" aria-label="Choose a tool">
+      <button type="button" role="tab" id="tab-type" aria-controls="panel">Type in Nepali</button>
+      <button type="button" role="tab" id="tab-to-preeti" aria-controls="panel">Unicode to <span data-font-name>Preeti</span></button>
+      <button type="button" role="tab" id="tab-to-unicode" aria-controls="panel"><span data-font-name>Preeti</span> to Unicode</button>
+    </div>
+
+    <p class="pick" id="pickRow" hidden><label for="pick">Old font</label> <select id="pick"></select></p>
+
+    <section class="panel" id="panel" role="tabpanel">
+      <div class="box">
+        <div class="box__bar">
+          <label for="input" id="inputLabel"></label>
+          <button type="button" class="text-btn" id="sample">Try an example</button>
+          <button type="button" class="text-btn" id="clear">Clear</button>
+        </div>
+        <textarea id="input" rows="9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+      </div>
+      <div class="box">
+        <div class="box__bar">
+          <label for="output" id="outputLabel"></label>
+          <button type="button" class="text-btn" id="swap">Convert this back</button>
+        </div>
+        <textarea id="output" rows="9" readonly></textarea>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="copy" id="copy">Copy</button>
+      <label class="check" id="wordsRow"><input type="checkbox" id="words" checked /> Fix common words (nepal becomes नेपाल)</label>
+      <label class="check" id="fontRow" hidden><input type="checkbox" id="font" /> <span>Show the text in the <span data-font-name>Preeti</span> font</span></label>
+      <p class="note" id="note" role="status"></p>
+    </div>
+
+    <section class="help" id="help-type">
+      <h2>How to type</h2>
+      <p>Write the way it sounds: <b>mero naam</b> becomes मेरो नाम. A few letters need a capital or a double letter.</p>
+      <div class="keys" id="keys"></div>
+      <ul class="tips">
+        <li>Joined letters happen by themselves: <b>namaste</b> gives नमस्ते.</li>
+        <li>To keep letters apart, add an a: <b>hajurako</b> gives हजुरको.</li>
+        <li>For a word that ends in halanta, type a backslash: <b>chhan\</b> gives छन्.</li>
+        <li>To keep an English word, put it in curly brackets: <b>{Facebook}</b>.</li>
+        <li>A full stop becomes । and two full stops become a normal one.</li>
+      </ul>
+    </section>
+
+    <section class="help" id="help-to-preeti" hidden>
+      <h2>Using the result</h2>
+      <ul class="tips">
+        <li>Paste it in Photoshop, Illustrator or Word, then set the font to <span data-font-name>Preeti</span>. Until then it looks like random English letters.</li>
+        <li>Old Nepali fonts have no English letters. Set English words in another font after you paste.</li>
+        <li>Your copy of a font can be a different version. Check joined letters once before you print.</li>
+        <li>Numbers like 25 come out as २५.</li>
+      </ul>
+    </section>
+
+    <section class="help" id="help-to-unicode" hidden>
+      <h2>Before you convert</h2>
+      <ul class="tips">
+        <li>First choose the font the text was typed in. Each font uses some different keys, so the wrong choice gives wrong letters.</li>
+        <li>English words mixed into the text will turn into Nepali letters. Take them out first.</li>
+        <li>Read the result once before you publish it. In most old fonts a colon and विसर्ग (ः) are the same key.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container bottom">
+    <p>Made by <a href="/">Abishek Prajapati</a>, graphic and motion designer.</p>
+    <p>Found a word that converts wrong? <a href="mailto:prajapatiabishek11@gmail.com?subject=Nepali%20typing%20tool">Tell me</a></p>
+    <p><a href="/privacy/">Privacy and cookies</a> &nbsp; <a href="/terms/">Terms</a></p>
+  </footer>
+
+  <script type="module" src="/tools/nepali-typing/app.js?v=8"></script>
+</body>
+</html>

@@ -204,3 +204,17 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .edu-card.is-on h3 { color: var(--clr-accent-pop) !important; }
 .edu-grid { align-items: start; }
 @media (min-width: 621px) { .edu-card .fold__btn { min-height: 5.45rem; } }
+.skills__link { font-weight: 600; color: var(--clr-accent-pop); text-decoration: underline; text-underline-offset: 0.25em; }
+@media (min-width: 769px) and (max-width: 980px) { .nav__links { gap: 1.4rem; } }
+.footer__container { flex-wrap: wrap; gap: 0.6rem 1.75rem; }
+.footer__container p { margin-right: auto; }
+.footer__link { text-decoration: underline; text-underline-offset: 0.25em; font-size: 0.95rem; }
+.footer__link:hover { color: var(--clr-accent-pop); }
+
+/* Phone: Tools sits beside the menu icon, so it is not repeated inside the menu. */
+.nav__tools { display: none; }
+@media (max-width: 768px) {
+  .nav__tools { display: block; margin-left: auto; margin-right: 0.9rem; padding: 0.7rem 1.15rem 0.5rem; font-size: 1.02rem; font-weight: 600; line-height: 1.2; color: #fff; background: var(--clr-accent-pop); border-radius: 50px; }
+  .nav__tools:hover { color: #fff; background: var(--clr-accent-deep); }
+  .nav__tools-item { display: none; }
+}

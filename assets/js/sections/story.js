@@ -1,5 +1,6 @@
 // Navigation, reveals and everything tied to the scroll position.
-import { still, whileVisible, onceSeen, follow, clamp, lerp } from '../motion.js?v=41';
+import { store } from '../consent.js?v=1';
+import { still, whileVisible, onceSeen, follow, clamp, lerp } from '../motion.js?v=44';
 
 function initNav() {
   const nav = document.getElementById('nav');
@@ -164,7 +165,7 @@ export function initStory() {
   const btn = document.getElementById('motionToggle');
   btn.textContent = still ? 'Turn motion on' : 'Turn motion off';
   btn.addEventListener('click', () => {
-    localStorage.setItem('motion', still ? 'on' : 'off');
+    store.set('motion', still ? 'on' : 'off');
     location.reload();
   });
   if (still) return;

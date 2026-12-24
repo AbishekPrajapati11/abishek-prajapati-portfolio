@@ -1,0 +1,17 @@
+.tools { margin-top: 2.75rem; border-bottom: 1px solid var(--clr-border); }
+.tools a { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: center; padding: 1.9rem 0 1.6rem; border-top: 1px solid var(--clr-border); }
+.tools__text b { display: block; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; transition: font-stretch 0.4s var(--ease-out-expo), color 0.3s; }
+.tools__text > span { display: block; margin-top: 0.45rem; max-width: 26rem; font-size: 1.1rem; line-height: 1.45; color: var(--clr-text-muted); }
+.tools a:hover b { font-stretch: 116%; color: var(--clr-accent-pop); }
+/* Hovering swaps the example from what you put in to what you get. */
+.tools__sample { position: relative; display: block; height: 4.6rem; overflow: hidden; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 4.6rem; }
+.tools__sample > * { display: block; font-weight: 600; transition: transform 0.55s var(--ease-out-expo); }
+.tools__sample > span { color: #8b8183; }
+.tools__sample > strong { color: var(--clr-accent-pop); transform: translateY(30%); }
+.tools a:is(:hover, :focus-visible) .tools__sample > * { transform: translateY(-100%); }
+@media (hover: none), (max-width: 768px) {
+  .tools a { grid-template-columns: 1fr; gap: 0.6rem; }
+  .tools__sample > strong { transform: none; }
+  .tools__sample { display: flex; gap: 1.25rem; height: auto; font-size: 1.7rem; line-height: 1.5; }
+  .tools a:is(:hover, :focus-visible) .tools__sample > * { transform: none; }
+}

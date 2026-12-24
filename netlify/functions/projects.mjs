@@ -26,7 +26,8 @@ export function parseFeed(xml) {
   }).filter((p) => p.id && p.title && /^https:\/\/[\w-]+\.behance\.net\//.test(p.image));
 }
 
-export default async () => {
+export default async (req) => {
+  if (req && req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
   try {
     const res = await fetch(FEED, {
       headers: { 'User-Agent': 'PortfolioFeedReader/1.0' },

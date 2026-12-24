@@ -1,5 +1,5 @@
 // Each skill card plays a small loop of that kind of work.
-import { still, whileVisible, ease, span, clamp, lerp } from '../motion.js?v=41';
+import { still, whileVisible, ease, span, clamp, lerp } from '../motion.js?v=44';
 
 const GLASS = 'M120 100 L140 325 Q142 340 157 340 H243 Q258 340 260 325 L280 100 Z';
 const TEA = 'M125 158 L140 325 Q142 340 157 340 H243 Q258 340 260 325 L275 158 Z';

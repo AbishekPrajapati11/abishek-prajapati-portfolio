@@ -1,6 +1,6 @@
 // Headlines set in a variable font. Letters open from narrow to wide when they
 // arrive, then widen under the pointer (or in a passing wave on touch screens).
-import { still, whileVisible, onceSeen, follow, clamp } from '../motion.js?v=41';
+import { still, whileVisible, onceSeen, follow, clamp } from '../motion.js?v=44';
 
 const pointer = { x: -9999, y: -9999 };
 addEventListener('pointermove', (e) => {
