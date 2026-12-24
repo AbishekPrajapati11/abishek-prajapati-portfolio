@@ -3,7 +3,7 @@
 // Touch screens, typing boxes and "motion off" keep the normal cursor.
 import { still, clamp, follow } from './motion.js?v=44';
 
-const TYPING = 'input:not([type="checkbox"]), textarea, select';
+const TYPING = 'input:not([type="checkbox"]), textarea, select, #photo';
 const LINKS = '.work__card, .hero__float-card, .modal__backdrop, a, button, label.check, input[type="checkbox"]';
 
 function start() {

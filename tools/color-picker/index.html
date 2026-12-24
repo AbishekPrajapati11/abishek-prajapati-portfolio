@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color picker from image and palette maker | Free</title>
+  <meta name="description" content="Pick any color from a photo and get its HEX, RGB, HSL and CMYK. Makes a color palette you can save for Illustrator and Photoshop. Free, no upload." />
+  <meta name="author" content="Abishek Prajapati" />
+  <meta name="theme-color" content="#5e0b12" />
+  <!-- address:start (filled in by scripts/set-address.mjs) -->
+  <link rel="canonical" href="https://abishekprajapati.com.np/tools/color-picker/" />
+  <meta property="og:url" content="https://abishekprajapati.com.np/tools/color-picker/" />
+  <meta property="og:image" content="https://abishekprajapati.com.np/assets/share-colors.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Color palette taken from a photo of a glass of tea" />
+  <!-- address:end -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Abishek Prajapati" />
+  <meta property="og:title" content="Color picker from image and palette maker | Free" />
+  <meta property="og:description" content="Pick any color from a photo and get its HEX, RGB, HSL and CMYK. Makes a color palette you can save for Illustrator and Photoshop. Free, no upload." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
+  <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=6" />
+  <link rel="stylesheet" href="/tools/color-picker/style.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/cursor.css?v=5" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color picker from a photo",
+  "description": "Pick any color from a photo and get its HEX, RGB, HSL and CMYK. Makes a color palette you can save for Illustrator and Photoshop. Free, no upload.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Needs JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "NPR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Abishek Prajapati",
+    "url": "https://abishekprajapati.com.np/"
+  },
+  "url": "https://abishekprajapati.com.np/tools/color-picker/"
+}
+  </script>
+</head>
+<body>
+  <header class="top container">
+    <a href="/" class="top__logo">Abishek<span>.</span></a>
+    <a href="/tools/" class="top__back">All tools</a>
+  </header>
+
+  <main class="container">
+    <h1>Color picker from a photo</h1>
+    <p class="intro">Open a photo, click any spot, and copy the color. You also get a palette you can save for Illustrator and Photoshop. Your photo stays in your browser.</p>
+
+    <input type="file" id="file" accept="image/*" hidden />
+    <div class="drop">
+      <p>Drop a photo here, or paste one</p>
+      <button type="button" class="copy" data-choose>Choose a photo</button>
+      <button type="button" class="text-btn" id="example">Try an example</button>
+      <small>JPG, PNG, WebP or GIF</small>
+    </div>
+    <p class="note" id="note" role="status"></p>
+
+    <div class="work-area">
+      <div>
+        <div class="stage" id="stage">
+          <canvas id="photo" tabindex="0" role="img" aria-label="Your photo. Click a spot to pick its color, or use the arrow keys."></canvas>
+          <canvas id="loupe" width="264" height="264" aria-hidden="true"></canvas>
+        </div>
+        <div class="stage__tools"><button type="button" class="text-btn" data-choose>Open another photo</button></div>
+      </div>
+      <section class="one" aria-label="Picked color">
+        <div class="swatch" id="swatch"><span id="swatchHex"></span></div>
+        <div class="paper" id="paper"><span id="paperText"></span></div>
+        <dl>
+          <div><dt>HEX</dt><dd id="value-HEX"></dd><button type="button" class="text-btn" data-copy="HEX">Copy</button></div>
+          <div><dt>RGB</dt><dd id="value-RGB"></dd><button type="button" class="text-btn" data-copy="RGB">Copy</button></div>
+          <div><dt>HSL</dt><dd id="value-HSL"></dd><button type="button" class="text-btn" data-copy="HSL">Copy</button></div>
+          <div><dt>CMYK</dt><dd id="value-CMYK"></dd><button type="button" class="text-btn" data-copy="CMYK">Copy</button></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="colors">
+      <div class="colors__head">
+        <h2>Palette from this photo</h2>
+        <label class="colors__count"><span><span id="countText">6</span> colors</span> <input type="range" id="count" min="3" max="10" value="6" aria-label="Number of colors" /></label>
+      </div>
+      <fieldset class="use">
+        <legend class="sr-only">What the palette is for</legend>
+        <label><input type="radio" name="use" value="screen" checked /> <span>Screen (RGB)</span></label>
+        <label><input type="radio" name="use" value="print" /> <span>Print (CMYK)</span></label>
+      </fieldset>
+      <ul id="palette"></ul>
+      <p class="note" id="dull" role="status"></p>
+      <div class="colors__save">
+        <button type="button" class="copy" id="ase">Save RGB for Adobe (.ase)</button>
+        <button type="button" class="copy" id="png">Save as picture</button>
+        <button type="button" class="copy" id="css">Copy as CSS</button>
+      </div>
+    </section>
+
+    <section class="help">
+      <h2>Common questions</h2>
+      <h3>How do I use the .ase file?</h3>
+      <p>In Illustrator, open the Swatches panel menu, then Open Swatch Library, then Other Library, and choose the file. In Photoshop, open the Swatches panel menu and choose Import Swatches.</p>
+      <h3>Can I use the CMYK numbers for print?</h3>
+      <p>Yes, for normal jobs on coated paper. The numbers are matched to the US Web Coated (SWOP) print standard and keep total ink under 300%. Other paper and other presses look a little different, so ask your printer for a proof when the color really matters.</p>
+      <h3>Why does a color look duller in print mode?</h3>
+      <p>A screen makes light, and ink cannot. Strong greens, blues and neon colors always lose some brightness on paper. Print mode shows you that before you print.</p>
+      <h3>Is my photo uploaded?</h3>
+      <p>No. It is opened inside your browser and is gone when you close the page.</p>
+    </section>
+  </main>
+
+  <footer class="container bottom">
+    <p>Made by <a href="/">Abishek Prajapati</a>, graphic and motion designer.</p>
+    <p>Something not working? <a href="mailto:prajapatiabishek11@gmail.com?subject=Color%20picker">Tell me</a></p>
+    <p><a href="/privacy/">Privacy and cookies</a> &nbsp; <a href="/terms/">Terms</a></p>
+  </footer>
+
+  <script type="module" src="/tools/color-picker/app.js?v=3"></script>
+  <script type="module" src="/assets/js/consent.js?v=1"></script>
+  <script type="module" src="/assets/js/cursor.js?v=6"></script>
+</body>
+</html>

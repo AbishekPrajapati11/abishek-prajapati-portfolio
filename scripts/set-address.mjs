@@ -24,6 +24,16 @@ const PAGES = {
     image: 'share-tools.jpg',
     alt: 'Nepali typing and Preeti to Unicode converter'
   },
+  'tools/color-picker/index.html': {
+    path: '/tools/color-picker/',
+    image: 'share-colors.jpg',
+    alt: 'Color palette taken from a photo of a glass of tea'
+  },
+  'tools/palette-maker/index.html': {
+    path: '/tools/palette-maker/',
+    image: 'share-palette.jpg',
+    alt: 'Color palettes for a tea shop, a jewelry brand and an app'
+  },
   'privacy/index.html': {
     path: '/privacy/',
     image: 'share-home.jpg',

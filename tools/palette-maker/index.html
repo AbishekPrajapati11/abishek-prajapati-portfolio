@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color palette generator by business type | Free</title>
+  <meta name="description" content="Make a color palette for a brand, website, post, poster or package. Choose the business, mood and price level, and see what each color is for. Free." />
+  <meta name="author" content="Abishek Prajapati" />
+  <meta name="theme-color" content="#5e0b12" />
+  <!-- address:start (filled in by scripts/set-address.mjs) -->
+  <link rel="canonical" href="https://abishekprajapati.com.np/tools/palette-maker/" />
+  <meta property="og:url" content="https://abishekprajapati.com.np/tools/palette-maker/" />
+  <meta property="og:image" content="https://abishekprajapati.com.np/assets/share-palette.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Color palettes for a tea shop, a jewelry brand and an app" />
+  <!-- address:end -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Abishek Prajapati" />
+  <meta property="og:title" content="Color palette generator by business type | Free" />
+  <meta property="og:description" content="Make a color palette for a brand, website, post, poster or package. Choose the business, mood and price level, and see what each color is for. Free." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
+  <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=6" />
+  <link rel="stylesheet" href="/tools/palette-maker/style.css?v=9" />
+  <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/cursor.css?v=5" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color palette maker for businesses",
+  "description": "Make a color palette for a brand, website, post, poster or package. Choose the business, mood and price level, and see what each color is for. Free.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Needs JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "NPR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Abishek Prajapati",
+    "url": "https://abishekprajapati.com.np/"
+  },
+  "url": "https://abishekprajapati.com.np/tools/palette-maker/"
+}
+  </script>
+</head>
+<body>
+  <header class="top container">
+    <a href="/" class="top__logo">Abishek<span>.</span></a>
+    <a href="/tools/" class="top__back">All tools</a>
+  </header>
+
+  <main class="container">
+    <h1>Color palette maker</h1>
+    <p class="intro">Choose a business. Get colors that fit it, and learn where each one goes.</p>
+
+    <div class="maker">
+      <form class="choices" id="form" aria-label="Your choices">
+        <div class="ask">
+          <label for="business">Colors for</label> <select id="business"></select>
+          <label for="use">to use on</label> <select id="use"></select>
+        </div>
+        <details id="tune">
+          <summary>Advanced settings</summary>
+          <div class="tune">
+        <fieldset class="field"><legend>How should it feel? (up to 2)</legend><div class="chips" id="mood"></div></fieldset>
+        <div class="field"><label for="price">Price level</label><select id="price"></select></div>
+        <div class="field"><label for="audience">Who is it for?</label><select id="audience"></select></div>
+        <div class="field"><label for="title">Brand name, to see it on the samples</label><input type="text" id="title" maxlength="28" placeholder="Your Brand" autocomplete="off" /></div>
+        <div class="field"><label class="check"><input type="checkbox" id="ownOn" /> Start from my own color</label><div class="own"><input type="color" id="own" value="#d2701c" aria-label="Your color" /></div></div>
+        <fieldset class="field"><legend>Colors to avoid</legend><div class="chips" id="avoid"></div></fieldset>
+        <div class="field"><label for="harmony">How the colors relate</label><select id="harmony"></select><small id="harmonyNote"></small></div>
+        <div class="field"><label for="ground">Background</label><select id="ground"></select></div>
+        <div class="field"><label for="count">Number of colors: <span id="countText">6</span></label><input type="range" id="count" min="4" max="8" /></div>
+        <div class="field"><label class="check"><input type="checkbox" id="print" /> For print: use only colors that ink can make</label></div>
+          </div>
+          <button type="button" class="text-btn" id="reset">Start again</button>
+        </details>
+      </form>
+
+      <div class="result">
+        <div class="ways" id="ways" role="group" aria-label="Color directions"></div>
+        <p class="why" id="why" role="status"></p>
+
+        <div class="bar" id="bar" aria-hidden="true"></div>
+        <ul id="colors"></ul>
+        <p class="hint">Press a color to copy it. The bar shows about how much of each color to use.</p>
+        <p class="hint" id="dull"></p>
+        <p class="note" id="note" role="status"></p>
+
+        <div class="lower">
+          <div>
+            <h2 class="sub">On a sample design</h2>
+            <div class="preview" id="preview" aria-hidden="true">
+              <div class="pv-brand">
+                <div class="is-main"><span class="pv-mark" data-first></span><b data-name></b></div>
+                <div><b data-name></b><small><span data-line></span><br>98XXXXXXXX</small></div>
+                <div class="is-soft"><b data-line></b><small data-name></small></div>
+                <div class="is-deep"><small data-line></small><b data-name></b></div>
+              </div>
+              <div class="pv-web"><header><b data-name></b><span>Shop &nbsp; About</span></header><section><b data-line></b><p>Order today and we bring it to you.</p><span class="pv-btn">Order now</span></section><ul><li>What we sell</li><li>Prices</li><li>Find us</li></ul><footer data-name></footer></div>
+              <div class="pv-social"><span class="pv-tag">20% off</span><b data-line></b><div><span data-name></span><span>This week</span></div></div>
+              <div class="pv-poster"><div class="pv-art"></div><div class="pv-info"><b data-line></b><span>Saturday, 10 am</span></div><footer data-name></footer></div>
+              <div class="pv-pack"><header></header><section><span class="pv-mark" data-first></span><b data-name></b><p data-line></p><span class="pv-tag">Original</span></section><footer>250 g</footer></div>
+              <div class="pv-event"><div><span>You are invited to</span><b data-name></b><span data-line></span><span class="pv-tag">Saturday, 5 pm</span></div></div>
+            </div>
+          </div>
+          <div>
+            <h2 class="sub">Try a version</h2>
+            <ul id="versions"></ul>
+            <p class="look" id="lookNote" role="status"></p>
+          </div>
+        </div>
+
+        <div class="save">
+          <h2 class="sub">Save this palette</h2>
+          <div class="save__row">
+            <button type="button" class="copy" id="png">Color guide (picture)</button>
+            <button type="button" class="copy" id="ase">Adobe swatches, RGB</button>
+            <button type="button" class="copy" id="aseCmyk">Adobe swatches, CMYK</button>
+            <button type="button" class="copy" id="css">Copy CSS</button>
+            <button type="button" class="copy" id="link">Copy link</button>
+          </div>
+        </div>
+        <details class="readable">
+          <summary>Can people read it?</summary>
+          <ul class="tests" id="tests"></ul>
+        </details>
+      </div>
+    </div>
+
+    <section class="help">
+      <h2>Common questions</h2>
+      <h3>How does it choose the colors?</h3>
+      <p>I wrote four color directions for each kind of business, each with a reason. Your answers then change them: a higher price makes them deeper and quieter, children makes them brighter, print keeps them inside what ink can do. For each direction you also get several versions, like vibrant, funky, deeper or softer, and each one says what changed.</p>
+      <h3>What do the percentages mean?</h3>
+      <p>About how much of the design each color should cover. Most of it stays quiet, the main color does the talking, and the accent is kept small so it stands out.</p>
+      <h3>Can I change one color?</h3>
+      <p>Yes. Press Change under a color. Press Keep to hold a color while you try other choices.</p>
+      <h3>Can I use the palette for a client?</h3>
+      <p>Yes, for free. Treat it as a strong start, then check it next to the client's competitors, so you don't end up with the same look.</p>
+    </section>
+  </main>
+
+  <footer class="container bottom">
+    <p>Made by <a href="/">Abishek Prajapati</a>, graphic and motion designer.</p>
+    <p>Something not working? <a href="mailto:prajapatiabishek11@gmail.com?subject=Palette%20maker">Tell me</a></p>
+    <p><a href="/privacy/">Privacy and cookies</a> &nbsp; <a href="/terms/">Terms</a></p>
+  </footer>
+
+  <script type="module" src="/tools/palette-maker/app.js?v=10"></script>
+  <script type="module" src="/assets/js/consent.js?v=1"></script>
+  <script type="module" src="/assets/js/cursor.js?v=6"></script>
+</body>
+</html>

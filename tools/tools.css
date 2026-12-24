@@ -1,17 +1,35 @@
-.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 2.75rem; }
+.tools { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6rem; margin-top: 2.75rem; }
 .tools a { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius); transition: transform 0.45s var(--ease-out-expo), border-color 0.3s; }
 .tools a:hover { transform: translateY(-6px); border-color: var(--card); }
 
-/* One color per card: crimson and blue from the Nepali flag, orange from milk tea. New cards repeat the set. */
+/* One color per card: crimson and blue from the Nepali flag, orange from milk tea, green from tea leaves, purple from the Tihar makhamali flower. New cards repeat the set. */
 .tools li { --card: #dc143c; }
-.tools li:nth-child(3n + 2) { --card: #003893; }
-.tools li:nth-child(3n) { --card: #b85608; }
+.tools li:nth-child(5n + 2) { --card: #003893; }
+.tools li:nth-child(5n + 3) { --card: #b85608; }
+.tools li:nth-child(5n + 4) { --card: #14654f; }
+.tools li:nth-child(5n) { --card: #951c6b; }
+/* Three cards, then two wider ones. */
+.tools li { grid-column: span 2; }
+.tools li:nth-child(5n + 4), .tools li:nth-child(5n) { grid-column: span 3; }
 
 /* The example turns from what you put in to what you get, and back. */
 .tools__sample { display: block; height: 11rem; overflow: hidden; font-size: 2.9rem; line-height: 11rem; text-align: center; color: #fff; background: var(--card); }
 .tools__sample > * { display: block; height: 11rem; font-weight: 600; animation: tools-flip 6s var(--ease-out-expo) infinite; }
 .tools li:nth-child(2) .tools__sample > * { animation-delay: 0.35s; }
 .tools li:nth-child(3) .tools__sample > * { animation-delay: 0.7s; }
+.tools li:nth-child(4) .tools__sample > * { animation-delay: 1.05s; }
+.tools li:nth-child(5) .tools__sample > * { animation-delay: 1.4s; }
+#tools-luxury i:nth-child(-n + 2) { background: #55101a; }
+#tools-luxury i:nth-child(3) { background: #2a0c10; }
+#tools-luxury i:nth-child(4) { background: #c8aa6a; }
+#tools-luxury i:nth-child(5) { background: #f8f4f3; }
+.tools__sample > .tools__stripes { display: flex; }
+.tools__stripes i { flex: 1; }
+.tools__stripes i:nth-child(1) { background: #1f100c; }
+.tools__stripes i:nth-child(2) { background: #6b2a14; }
+.tools__stripes i:nth-child(3) { background: #b54a1c; }
+.tools__stripes i:nth-child(4) { background: #db7215; }
+.tools__stripes i:nth-child(5) { background: #f1c9a0; }
 @keyframes tools-flip { 0%, 38% { transform: none; } 50%, 88% { transform: translateY(-100%); } 100% { transform: none; } }
 
 .tools__text { display: block; padding: 1.6rem 1.75rem 1.5rem; }
@@ -19,12 +37,14 @@
 .tools a:hover b { color: var(--card); }
 .tools__text > span { display: block; margin-top: 0.5rem; line-height: 1.45; color: var(--clr-text-muted); }
 
-@media (max-width: 900px) { .tools { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .tools li:nth-child(n) { grid-column: span 3; } }
 @media (max-width: 620px) {
+  .tools li:nth-child(n) { grid-column: auto; }
   .tools { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 2rem; }
   .tools__sample, .tools__sample > * { height: 8rem; line-height: 8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tools__sample { display: flex; justify-content: center; gap: 1.25rem; font-size: 1.9rem; }
   .tools__sample > * { animation: none; }
+  .tools__sample > .tools__stripes { flex: 1; }
 }
