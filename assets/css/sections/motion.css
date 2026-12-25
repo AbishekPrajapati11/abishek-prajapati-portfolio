@@ -223,3 +223,13 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
    but show it after 3 seconds even if the scripts never load. */
 body:not(.is-loaded) :is(.reveal-line, #heroName, #heroStage) { opacity: 0; animation: show-anyway 0.3s 3s forwards; }
 @keyframes show-anyway { to { opacity: 1; transform: none; } }
+
+/* Company on the left, job title on the right */
+.timeline .fold__btn { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 2rem; }
+.job__role { font-size: 1.1rem; font-weight: 500; color: var(--clr-text-muted); transition: color 0.35s; }
+.is-on .job__role { color: #fff; }
+@media (max-width: 768px) {
+  .timeline .fold__btn { display: block; }
+  .job__company, .job__role { display: block; }
+  .job__role { margin-top: 0.15rem; font-size: 1.05rem; }
+}
