@@ -65,8 +65,17 @@ textarea.is-font { font-family: var(--old-font); font-size: 1.95rem; line-height
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 textarea.is-font::placeholder { font-family: 'Anek Devanagari', sans-serif; font-size: 1.45rem; }
-.pick { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; font-weight: 600; }
-.pick select { padding: 0.6rem 0.9rem 0.45rem; font: 600 1.05rem/1.3 'Anek Devanagari', sans-serif; color: var(--clr-text); background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius-sm); }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 1.25rem; }
+.pick p { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { padding: 0.55rem 0.95rem 0.4rem; font-size: 1rem; line-height: 1.25; background: #fff; border: 1px solid #b9afb1; border-radius: 50px; }
+.chip:hover { border-color: var(--clr-text); }
+.chip[aria-pressed="true"] { color: #fff; background: var(--clr-text); border-color: var(--clr-text); }
 .help h3 { margin: 1.4rem 0 0.25rem; font-size: 1.2rem; font-weight: 700; }
 .help h3 + p { max-width: 42rem; }
 .tabs { flex-wrap: wrap; }
+/* Three tabs share one row on phones, so the line stays under the open tab */
+@media (max-width: 768px) {
+  .tabs { flex-wrap: nowrap; align-items: flex-end; }
+  .tabs button { min-width: 0; }
+}

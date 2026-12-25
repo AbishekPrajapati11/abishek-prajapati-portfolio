@@ -1,0 +1,95 @@
+/* Shared look of the tools: menu, buttons, color per tool, and the box at the end. */
+.top__nav { display: flex; gap: 1.75rem; margin-inline: auto 2rem; }
+.top__nav a { padding: 0.3rem 0; font-weight: 500; }
+.top__nav a:hover, .top__nav a[aria-current] { color: var(--clr-accent-pop); }
+.top__nav a[aria-current] { font-weight: 700; }
+
+.btn { display: inline-block; padding: 0.95rem 1.6rem 0.75rem; font-size: 1.08rem; font-weight: 600; line-height: 1.2; color: #fff; background: var(--tone); border-radius: 50px; transition: background 0.25s; }
+.btn:hover { background: var(--clr-text); }
+
+.hire { --tone: #fff; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.4rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(1.75rem, 4vw, 3.25rem); color: #fff; background: var(--clr-accent-pop); border-radius: 24px; }
+.hire h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.hire p { grid-row: 2; font-size: 1.15rem; line-height: 1.5; }
+.hire > div { grid-area: 1 / 2 / span 2; display: flex; align-items: center; gap: 1.5rem; }
+.hire .btn { color: var(--clr-text); }
+.hire .btn:hover { color: #fff; }
+.hire__link { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.hire :focus-visible { outline-color: #fff; }
+
+/* Tool pages. Each keeps the color of its card. */
+.tool { --tone: #c01035; --clr-accent-pop: var(--tone); --clr-accent-deep: #1c1517; --radius: 16px; --radius-sm: 10px; }
+.tool[data-mode="to-preeti"] { --tone: #003893; }
+.tool[data-mode="to-unicode"] { --tone: #a94e06; }
+.tool--green { --tone: #14654f; }
+.tool--purple { --tone: #951c6b; }
+.tool main.container h1 { max-width: 18ch; margin-top: clamp(1.25rem, 3vw, 2.25rem); font-size: clamp(2.4rem, 5.2vw, 4rem); text-wrap: balance; }
+.tool main.container .intro { max-width: 40rem; margin-top: 0.9rem; font-size: 1.25rem; }
+.tool .hire { --tone: #fff; }
+
+/* The bold panel where the work happens */
+.desk { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); padding: clamp(1.25rem, 3vw, 2.25rem); color: #fff; background: var(--tone); border-radius: 24px; transition: background 0.5s; }
+.desk :focus-visible { outline-color: #fff; }
+.desk .tabs { width: fit-content; max-width: 100%; gap: 0.25rem; margin: 0; padding: 0.3rem; background: rgba(0, 0, 0, 0.22); border: 0; border-radius: 14px; }
+.desk .tabs::after { content: none; }
+.desk .tabs button { padding: 0.75rem 1.25rem 0.55rem; font-size: 1.1rem; line-height: 1.2; color: #fff; border-radius: 11px; }
+.desk .tabs button:hover { background: rgba(255, 255, 255, 0.14); }
+.desk .tabs button[aria-selected="true"] { color: var(--tone); background: #fff; }
+.desk .chip { color: #fff; background: none; border-color: rgba(255, 255, 255, 0.6); }
+.desk .chip:hover { border-color: #fff; background: rgba(255, 255, 255, 0.14); }
+.desk .chip[aria-pressed="true"] { color: var(--clr-text); background: #fff; border-color: #fff; }
+.desk .box { color: var(--clr-text); border: 0; }
+.desk .box:focus-within { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
+.desk .box + .box { color: #fff; background: rgba(0, 0, 0, 0.2); }
+.desk .box + .box .text-btn { color: #fff; }
+.desk textarea { min-height: 13rem; }
+.desk .box + .box textarea { font-size: 1.75rem; font-weight: 600; }
+.desk .box + .box textarea.is-font { font-size: 2.1rem; font-weight: 400; }
+.desk .copy { color: var(--clr-text); background: #fff; }
+.desk .copy:not(:disabled):hover { color: #fff; background: var(--clr-text); }
+.desk .copy:disabled { opacity: 0.6; }
+.desk .check input { accent-color: var(--clr-text); }
+.desk .note { color: #fff; }
+.desk .note:empty { display: none; }
+
+/* Questions: title on the left, answers on the right */
+.tool .help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); column-gap: 2rem; margin-top: clamp(2.75rem, 5vw, 4.25rem); }
+.tool .help[hidden] { display: none; }
+.tool .help > * { grid-column: 2; }
+.tool .help > h2 { grid-column: 1; grid-row: 1 / span 14; font-size: 2.1rem; letter-spacing: -0.02em; }
+.tool .help > h3 { font-size: 1.3rem; }
+.tool .help > h2 + h3 { margin-top: 0.2rem; }
+
+/* Color picker */
+.tool .drop { padding: clamp(3rem, 8vw, 6rem) 1.5rem; color: #fff; background: var(--tone); border: 0; border-radius: 24px; box-shadow: inset 0 0 0 0.8rem var(--tone), inset 0 0 0 calc(0.8rem + 1.5px) rgba(255, 255, 255, 0.45); }
+.tool .drop p { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+.tool .drop small, .tool .drop .text-btn { color: #fff; }
+.tool .drop .copy { color: var(--clr-text); background: #fff; }
+.tool .drop .copy:hover { color: #fff; background: var(--clr-text); }
+.tool .drop :focus-visible { outline-color: #fff; }
+.tool .stage canvas#photo { border-radius: 16px; }
+.tool .colors { padding: clamp(1.25rem, 3vw, 2.25rem); background: #fff; border: 1px solid var(--clr-border); border-radius: 24px; }
+
+/* Palette maker: white around the colors, so nothing changes how they look */
+.tool .choices { padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border: 1px solid var(--clr-border); border-radius: 24px; margin-top: 1.75rem; }
+.tool .choices .ask { margin-top: 0; }
+.tool .tune { margin-top: 0.5rem; background: var(--clr-bg); border: 0; }
+
+@media (max-width: 1000px) { .top__nav { display: none; } }
+@media (max-width: 900px) {
+  .hire { grid-template-columns: 1fr; }
+  .hire p { grid-row: auto; }
+  .hire > div { grid-area: auto; margin-top: 1rem; }
+  .tool .help { grid-template-columns: minmax(0, 1fr); }
+  .tool .help > *, .tool .help > h2 { grid-area: auto; }
+}
+@media (max-width: 620px) {
+  .hire, .desk, .tool .drop, .tool .colors, .tool .choices { border-radius: 18px; }
+  .tool main.container .intro { font-size: 1.12rem; }
+  .desk { padding: 1rem; }
+  .desk .tabs { width: 100%; align-items: stretch; }
+  .desk .tabs button { flex: 1; padding: 0.65rem 0.5rem 0.45rem; font-size: 1rem; text-align: center; }
+  .desk textarea { min-height: 9.5rem; }
+  .desk .box + .box textarea { font-size: 1.5rem; }
+  .tool .choices { --container-px: 1.1rem; padding: 1.1rem; overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .desk { transition: none; } }

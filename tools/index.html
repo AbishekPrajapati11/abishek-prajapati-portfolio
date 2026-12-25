@@ -26,59 +26,105 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
   <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
-  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=2" />
-  <link rel="stylesheet" href="/tools/tools.css?v=7" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=8" />
+  <link rel="stylesheet" href="/tools/tools.css?v=10" />
+  <link rel="stylesheet" href="/tools/look.css?v=2" />
   <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
   <link rel="stylesheet" href="/assets/css/cursor.css?v=5" />
 </head>
 <body>
   <header class="top container">
     <a href="/" class="top__logo">Abishek<span>.</span></a>
+    <nav class="top__nav" aria-label="Tools"><a href="/tools/nepali-typing/">Nepali typing</a><a href="/tools/color-picker/">Color picker</a><a href="/tools/palette-maker/">Palette maker</a></nav>
     <a href="/" class="top__back">Back to portfolio</a>
   </header>
 
-  <div class="container"><main>
-    <h1>Tools</h1>
-    <p class="intro">Free tools I made for Nepali text and design work. They run in your browser, and your text and photos are not sent anywhere.</p>
-    <ul class="tools">
-      <li>
-        <a href="/tools/nepali-typing/">
-          <span class="tools__sample" aria-hidden="true"><span>namaste</span><strong>नमस्ते</strong></span>
-          <span class="tools__text"><b>Type in Nepali</b><span>Write with English letters and get Nepali Unicode.</span></span>
-        </a>
-      </li>
-      <li>
-        <a href="/tools/nepali-typing/#to-preeti">
-          <span class="tools__sample" aria-hidden="true"><span>नमस्ते</span><strong>gd:t]</strong></span>
-          <span class="tools__text"><b>Unicode to Preeti</b><span>For Photoshop, Illustrator and print files that use Preeti, Kantipur or another old font.</span></span>
-        </a>
-      </li>
-      <li>
-        <a href="/tools/nepali-typing/#to-unicode">
-          <span class="tools__sample" aria-hidden="true"><span>gd:t]</span><strong>नमस्ते</strong></span>
-          <span class="tools__text"><b>Preeti to Unicode</b><span>Bring old Preeti, Kantipur and PCS text to websites, phones and social media.</span></span>
-        </a>
-      </li>
-      <li>
-        <a href="/tools/color-picker/">
-          <span class="tools__sample" aria-hidden="true"><span>#DB7215</span><strong class="tools__stripes"><i></i><i></i><i></i><i></i><i></i></strong></span>
-          <span class="tools__text"><b>Color picker from a photo</b><span>Pick any color from a picture, and save a palette for Illustrator and Photoshop.</span></span>
-        </a>
-      </li>
-      <li>
-        <a href="/tools/palette-maker/">
-          <span class="tools__sample" aria-hidden="true"><span>Luxury</span><strong class="tools__stripes" id="tools-luxury"><i></i><i></i><i></i><i></i><i></i></strong></span>
-          <span class="tools__text"><b>Color palette maker</b><span>Choose the business and the use, and get a palette with a job for every color.</span></span>
-        </a>
-      </li>
-    </ul>
-  </main></div>
+  <main class="container">
+    <div class="lead">
+      <h1>Free tools for Nepali text and color</h1>
+      <p class="intro">For designers, and for anyone who writes in Nepali. Try each one right here.</p>
+    </div>
+
+    <section class="hero" aria-labelledby="t-type">
+      <div class="hero__try">
+        <label for="roman">Type with English letters</label>
+        <input id="roman" type="text" value="namaste, kasto chha?" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <output class="hero__out" id="romanOut" for="roman" lang="ne">नमस्ते, कस्तो छ?</output>
+      </div>
+      <div class="hero__text">
+        <h2 id="t-type">Type in Nepali</h2>
+        <p>Write how it sounds and get Nepali Unicode for Facebook, websites and documents.</p>
+        <a class="btn" href="/tools/nepali-typing/">Open Nepali typing</a>
+      </div>
+    </section>
+
+    <div class="cards">
+      <section class="card card--blue" aria-labelledby="t-preeti">
+        <h2 id="t-preeti">Unicode to Preeti</h2>
+        <p>For Photoshop, Illustrator and print files that use Preeti, Kantipur or another old font.</p>
+        <div class="try">
+          <label for="uni">Unicode</label>
+          <input id="uni" type="text" value="शुभकामना" maxlength="40" autocomplete="off" lang="ne" />
+          <span class="try__label">Preeti</span>
+          <output id="uniOut" for="uni">z'esfdgf</output>
+        </div>
+        <a class="btn" href="/tools/nepali-typing/#to-preeti">Convert to Preeti</a>
+      </section>
+
+      <section class="card card--orange" aria-labelledby="t-unicode">
+        <h2 id="t-unicode">Preeti to Unicode</h2>
+        <p>Bring old Preeti, Kantipur and PCS text to websites, phones and social media.</p>
+        <div class="try">
+          <label for="old">Preeti</label>
+          <input id="old" type="text" value="gd:t] g]kfn" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <span class="try__label">Unicode</span>
+          <output id="oldOut" for="old" lang="ne">नमस्ते नेपाल</output>
+        </div>
+        <a class="btn" href="/tools/nepali-typing/#to-unicode">Convert to Unicode</a>
+      </section>
+
+      <section class="card card--green" aria-labelledby="t-picker">
+        <h2 id="t-picker">Color picker from a photo</h2>
+        <p>Move over the photo, or tap it, to pick a color. Use your own picture and save the palette.</p>
+        <div class="photo" id="photo">
+          <img src="/tools/color-picker/example.webp" alt="Example photo to pick colors from" decoding="async" />
+          <span class="photo__dot" id="dot" aria-hidden="true"></span>
+          <span class="photo__code" id="code"><i></i><b>#E36402</b></span>
+        </div>
+        <div class="found" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a class="btn" href="/tools/color-picker/">Open the color picker</a>
+      </section>
+
+      <section class="card card--purple" aria-labelledby="t-maker">
+        <h2 id="t-maker">Color palette maker</h2>
+        <p>Choose the business and get a palette with a job for every color, in RGB and CMYK.</p>
+        <div class="chips" id="kinds" role="group" aria-label="Kind of business"></div>
+        <ul class="swatches" id="swatches"></ul>
+        <p class="reason" id="reason" role="status"></p>
+        <a class="btn" id="makerLink" href="/tools/palette-maker/">Open the palette maker</a>
+      </section>
+    </div>
+
+    <section class="facts" aria-label="Good to know">
+      <div><h3>Your work stays with you</h3><p>The tools run in your browser. Your text and photos are not sent anywhere.</p></div>
+      <div><h3>No account</h3><p>Open a tool and use it, for your own work or for a client. It is free.</p></div>
+      <div><h3>Seven old fonts</h3><p>Preeti, Kantipur, Sagarmatha, Himalb, Aakriti, PCS Nepali and Fontasy Himali.</p></div>
+      <div><h3>Ready for Adobe</h3><p>Save colors as swatch files for Illustrator and Photoshop, in RGB or CMYK.</p></div>
+    </section>
+
+    <section class="hire">
+      <h2>Need the design made too?</h2>
+      <p>I design brand identities, posts and motion for small businesses.</p>
+      <div><a class="btn" href="/#contact">Contact me</a> <a class="hire__link" href="/#work">See my work</a></div>
+    </section>
+  </main>
 
   <footer class="container bottom">
     <p>&copy; 2026 Abishek Prajapati</p>
     <p><a href="/privacy/">Privacy and cookies</a> &nbsp; <a href="/terms/">Terms</a></p>
   </footer>
 
+  <script type="module" src="/tools/tools.js?v=2"></script>
   <script type="module" src="/assets/js/consent.js?v=1"></script>
   <script type="module" src="/assets/js/cursor.js?v=6"></script>
 </body>

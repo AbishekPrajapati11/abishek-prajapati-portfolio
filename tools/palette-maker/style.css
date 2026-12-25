@@ -1,21 +1,20 @@
 main.container h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
 main.container .intro { max-width: none; margin-top: 0.6rem; }
 
-/* Two choices, written as one sentence */
-.ask { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; margin-top: 1.6rem; font-size: clamp(1.45rem, 2.6vw, 1.95rem); font-weight: 600; line-height: 1.3; }
-.ask select { max-width: 100%; padding: 0.3rem 0.4rem 0.1rem; font: 700 1em/1.3 'Anek Devanagari', sans-serif; color: var(--clr-accent-pop); background: #fff; border: 0; border-bottom: 3px solid var(--clr-accent-pop); border-radius: 4px 4px 0 0; cursor: pointer; }
+/* The two main choices */
+.ask { margin-top: 1.5rem; }
+.ask p { margin-bottom: 0.5rem; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.ask .chips + p { margin-top: 1.2rem; }
+.ask .chip { font-size: 1.1rem; font-weight: 500; }
+.ask .chip[aria-pressed="true"] { background: var(--clr-accent-pop); border-color: var(--clr-accent-pop); }
 #tune { margin-top: 0.75rem; }
 #tune summary, .readable summary { display: inline-block; padding: 0.4rem 0; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 0.3em; }
 .tune { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 2rem; padding: 0.5rem 1.5rem 1.6rem; background: #fff; border: 1px solid var(--clr-border); border-radius: var(--radius); }
 #reset { margin-top: 0.7rem; }
 .field { margin-top: 1rem; border: 0; }
 .field > label, .field > legend, .field__head { display: block; margin-bottom: 0.3rem; font-weight: 600; }
-.field select, .field input[type="text"] { width: 100%; padding: 0.65rem 0.8rem 0.5rem; font: 500 1.05rem/1.3 'Anek Devanagari', sans-serif; color: var(--clr-text); background: #fff; border: 1px solid #b9afb1; border-radius: var(--radius-sm); }
+.field input[type="text"] { width: 100%; padding: 0.65rem 0.8rem 0.5rem; font: 500 1.05rem/1.3 'Anek Devanagari', sans-serif; color: var(--clr-text); background: #fff; border: 1px solid #b9afb1; border-radius: var(--radius-sm); }
 .field small { display: block; margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.4; color: var(--clr-text-muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip { padding: 0.45rem 0.8rem 0.3rem; font-size: 1rem; line-height: 1.25; background: #fff; border: 1px solid #b9afb1; border-radius: 50px; }
-.chip:hover { border-color: var(--clr-text); }
-.chip[aria-pressed="true"] { color: #fff; background: var(--clr-text); border-color: var(--clr-text); }
 .choices input[type="range"] { width: 100%; accent-color: var(--clr-accent-pop); }
 .own { display: flex; align-items: center; gap: 0.75rem; }
 .own input[type="color"] { width: 3.4rem; height: 2.4rem; padding: 2px; background: #fff; border: 1px solid #b9afb1; border-radius: var(--radius-sm); cursor: pointer; }
@@ -130,8 +129,12 @@ main.container .intro { max-width: none; margin-top: 0.6rem; }
 }
 @media (max-width: 620px) {
   main.container h1 { margin-top: 0.75rem; }
-  .ask { flex-direction: column; align-items: stretch; gap: 0.15rem; margin-top: 1.1rem; font-size: 1.15rem; }
-  .ask select { padding: 0.6rem 0.5rem 0.4rem; margin-bottom: 0.4rem; font-size: 1.3rem; }
+  .ask { margin-top: 1.1rem; }
+  .ask p { font-size: 1.15rem; }
+  .ask .chips + p { margin-top: 0.9rem; }
+  .ask .chips { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; margin-inline: calc(var(--container-px) * -1); padding: 3px var(--container-px); overflow-x: auto; scrollbar-width: none; }
+  .ask #business { grid-template-rows: repeat(3, auto); }
+  .ask .chip { white-space: nowrap; }
   .tune { grid-template-columns: 1fr; padding: 0.25rem 1.1rem 1.3rem; }
   /* Swipe sideways instead of tall blocks */
   .ways, #versions { display: flex; gap: 0.6rem; margin-inline: calc(var(--container-px) * -1); padding: 3px var(--container-px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }

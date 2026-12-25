@@ -85,6 +85,7 @@ async function checkFont() {
 
 function setFont(id) {
   fontId = id;
+  $('pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === id)));
   document.querySelectorAll('[data-font-name]').forEach((el) => { el.textContent = fontName(); });
   hasFont = false;
   setMode(mode);
@@ -94,6 +95,7 @@ function setFont(id) {
 function setMode(next, text) {
   mode = next;
   const m = MODES[mode];
+  document.body.dataset.mode = mode; // each mode has its own color
   if (text !== undefined) texts[mode] = text;
   names.forEach((n) => {
     const on = n === mode;
@@ -167,8 +169,15 @@ $('keys').append(...KEYS.split('|').map((pair) => {
 }));
 
 const fromHash = () => { const h = location.hash.slice(1); return MODES[h] ? h : 'type'; };
-$('pick').append(...Object.entries(FONTS).map(([id, f]) => new Option(f.name, id)));
-$('pick').addEventListener('change', (e) => setFont(e.target.value));
+$('pick').append(...Object.entries(FONTS).map(([id, f]) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = f.name;
+  b.dataset.value = id;
+  b.addEventListener('click', () => setFont(id));
+  return b;
+}));
 mode = fromHash();
 setFont('preeti');
 addEventListener('hashchange', () => { if (fromHash() !== mode) setMode(fromHash()); });

@@ -11,7 +11,29 @@ let now = null;
 
 /* ---------- Choices ---------- */
 
-const fill = (id, list) => $(id).append(...Object.entries(list).map(([v, t]) => new Option(Array.isArray(t) ? t[0] : t.name ?? t, v)));
+// One answer per question.
+function fill(id, list) {
+  $(id).append(...Object.entries(list).map(([v, t]) => {
+    const b = el('button', 'chip', Array.isArray(t) ? t[0] : t.name ?? t);
+    b.type = 'button';
+    b.dataset.value = v;
+    b.addEventListener('click', () => {
+      if (o[id] === v) return;
+      o[id] = v;
+      if (id === 'business') { o.way = 0; o.look = 'base'; o.keep = {}; }
+      if (id === 'use') o.print = PRINTED.has(o.use);
+      draw();
+    });
+    return b;
+  }));
+}
+// On phones the buttons are a row to swipe, so bring the chosen one into view.
+function reveal(row) {
+  const b = row.querySelector('[aria-pressed="true"]');
+  if (!b || row.scrollWidth <= row.clientWidth) return;
+  const r = row.getBoundingClientRect(), c = b.getBoundingClientRect();
+  if (c.left < r.left + 16 || c.right > r.right - 16) row.scrollLeft += c.left - r.left - (r.width - c.width) / 2;
+}
 fill('use', USE); fill('business', BUSINESS); fill('price', PRICE); fill('audience', AUDIENCE); fill('harmony', HARMONY);
 fill('ground', { light: 'Soft white', white: 'Pure white', color: 'Light tint', dark: 'Dark' });
 
@@ -32,12 +54,6 @@ function chips(id, list, key, most) {
 chips('mood', MOOD, 'mood', 2);
 chips('avoid', AVOID, 'avoid', 4);
 
-['use', 'business', 'price', 'audience', 'harmony', 'ground'].forEach((id) => $(id).addEventListener('change', (e) => {
-  o[id] = e.target.value;
-  if (id === 'business') { o.way = 0; o.look = 'base'; o.keep = {}; }
-  if (id === 'use') o.print = PRINTED.has(o.use);
-  draw();
-}));
 $('count').addEventListener('input', (e) => { o.count = Number(e.target.value); draw(); });
 $('print').addEventListener('change', (e) => { o.print = e.target.checked; draw(); });
 $('title').addEventListener('input', (e) => { o.title = e.target.value.slice(0, 28); draw(); });
@@ -101,7 +117,7 @@ function draw() {
   now = make(o);
   const get = Object.fromEntries(now.colors.map((c) => [c.id, c.rgb]));
 
-  ['use', 'business', 'price', 'audience', 'harmony', 'ground'].forEach((id) => { $(id).value = o[id]; });
+  ['use', 'business', 'price', 'audience', 'harmony', 'ground'].forEach((id) => { $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === o[id]))); reveal($(id)); });
   $('count').value = o.count; $('countText').textContent = o.count; $('print').checked = o.print;
   if (document.activeElement !== $('title')) $('title').value = o.title;
   $('ownOn').checked = Boolean(o.own); if (o.own) $('own').value = o.own.toLowerCase();

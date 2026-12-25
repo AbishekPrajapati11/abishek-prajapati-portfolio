@@ -26,7 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" />
   <link rel="stylesheet" href="/assets/css/sections/base.css?v=41" />
-  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=6" />
+  <link rel="stylesheet" href="/tools/nepali-typing/style.css?v=8" />
+  <link rel="stylesheet" href="/tools/look.css?v=2" />
   <link rel="stylesheet" href="/assets/css/consent.css?v=1" />
   <link rel="stylesheet" href="/assets/css/cursor.css?v=5" />
   <script type="application/ld+json">
@@ -57,9 +58,10 @@
 }
   </script>
 </head>
-<body>
+<body class="tool">
   <header class="top container">
     <a href="/" class="top__logo">Abishek<span>.</span></a>
+    <nav class="top__nav" aria-label="Tools"><a href="/tools/nepali-typing/" aria-current="page">Nepali typing</a><a href="/tools/color-picker/">Color picker</a><a href="/tools/palette-maker/">Palette maker</a></nav>
     <a href="/tools/" class="top__back">All tools</a>
   </header>
 
@@ -67,13 +69,14 @@
     <h1>Nepali typing and Preeti converter</h1>
     <p class="intro">Convert Preeti to Unicode, Unicode to Preeti, or type Nepali with English letters. Free, and your text stays in your browser.</p>
 
+    <div class="desk">
     <div class="tabs" role="tablist" aria-label="Choose a tool">
       <button type="button" role="tab" id="tab-type" aria-controls="panel">Type in Nepali</button>
       <button type="button" role="tab" id="tab-to-preeti" aria-controls="panel">Unicode to <span data-font-name>Preeti</span></button>
       <button type="button" role="tab" id="tab-to-unicode" aria-controls="panel"><span data-font-name>Preeti</span> to Unicode</button>
     </div>
 
-    <p class="pick" id="pickRow" hidden><label for="pick">Old font</label> <select id="pick"></select></p>
+    <div class="pick" id="pickRow" hidden><p id="pickLabel">Old font</p><div class="chips" id="pick" role="group" aria-labelledby="pickLabel"></div></div>
 
     <section class="panel" id="panel" role="tabpanel">
       <div class="box">
@@ -82,14 +85,14 @@
           <button type="button" class="text-btn" id="sample">Try an example</button>
           <button type="button" class="text-btn" id="clear">Clear</button>
         </div>
-        <textarea id="input" rows="9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+        <textarea id="input" rows="5" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
       </div>
       <div class="box">
         <div class="box__bar">
           <label for="output" id="outputLabel"></label>
           <button type="button" class="text-btn" id="swap">Convert this back</button>
         </div>
-        <textarea id="output" rows="9" readonly></textarea>
+        <textarea id="output" rows="5" readonly></textarea>
       </div>
     </section>
 
@@ -98,6 +101,8 @@
       <label class="check" id="wordsRow"><input type="checkbox" id="words" checked /> Fix common words (nepal becomes नेपाल)</label>
       <label class="check" id="fontRow" hidden><input type="checkbox" id="font" /> <span>Show the text in the <span data-font-name>Preeti</span> font</span></label>
       <p class="note" id="note" role="status"></p>
+    </div>
+
     </div>
 
     <section class="help" id="help-type">
@@ -143,6 +148,12 @@
       <h3>Is my text sent anywhere?</h3>
       <p>No. The converting happens inside your browser.</p>
     </section>
+
+    <section class="hire">
+      <h2>Need the design made too?</h2>
+      <p>I design brand identities, posts and motion for small businesses.</p>
+      <div><a class="btn" href="/#contact">Contact me</a> <a class="hire__link" href="/#work">See my work</a></div>
+    </section>
   </main>
 
   <footer class="container bottom">
@@ -151,7 +162,7 @@
     <p><a href="/privacy/">Privacy and cookies</a> &nbsp; <a href="/terms/">Terms</a></p>
   </footer>
 
-  <script type="module" src="/tools/nepali-typing/app.js?v=8"></script>
+  <script type="module" src="/tools/nepali-typing/app.js?v=10"></script>
   <script type="module" src="/assets/js/cursor.js?v=6"></script>
 </body>
 </html>
