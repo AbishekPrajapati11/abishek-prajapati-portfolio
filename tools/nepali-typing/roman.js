@@ -57,6 +57,8 @@ function word(s) {
       else if (/^(ch(?!h)|j)/.test(rest)) c = 'ञ'; // पञ्च, but जान्छु
       else if (/^[TD]/.test(rest)) c = 'ण';
     }
+    // gy is ज्ञ (gyaan = ज्ञान), but the past tense ending is ग्य: laagyo = लाग्यो.
+    if (k === 'gy' && /^(o|au)/.test(rest)) c = 'ग्य';
     if (open) out += '्';
     // गर्‍यो and पर्‍यो keep the flat र.
     if (open && c === 'य' && out.endsWith('र्') && !out.endsWith('्र्') && /^(o|au)/.test(rest)) out += ZWJ;

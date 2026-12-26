@@ -1,5 +1,5 @@
 // Small working versions of the tools, using the same code as the full pages.
-import { romanToUnicode } from './nepali-typing/roman.js?v=4';
+import { romanToUnicode } from './nepali-typing/roman.js?v=5';
 import { toUnicode, fromUnicode } from './nepali-typing/fonts.js?v=2';
 import { hex, inkOn } from './color-picker/color.js?v=3';
 import { make } from './palette-maker/make.js?v=7';
